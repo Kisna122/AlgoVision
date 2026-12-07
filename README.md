@@ -6,6 +6,8 @@ AlgoVision is an interactive, dependency-free Data Structures and Algorithms lea
 
 ![AlgoVision homepage in Obsidian theme](docs/screenshots/home-obsidian.webp)
 
+**Live demo:** [algovision-self.vercel.app](https://algovision-self.vercel.app)
+
 ## Screenshots
 
 | Light theme | Sorting laboratory |
@@ -60,7 +62,7 @@ The release candidate includes tests for algorithm traces, navigation storage, e
 
 ## Deployment
 
-GitHub Pages can serve the static website from the `main` branch root after the source files are uploaded. See `RELEASE-CHECKLIST.md` for manual checks before the final release.
+AlgoVision is deployed on Vercel from the `main` branch. [Open the live website](https://algovision-self.vercel.app). See `RELEASE-CHECKLIST.md` for manual checks before the final release.
 
 ## Author
 
