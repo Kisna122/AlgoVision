@@ -191,13 +191,13 @@ const postfixJava = `static double evaluatePostfix(String expression) {
     return stack[0];
 }`;
 const dcC = {
- setup:`typedef struct Node {
+  setup: `typedef struct Node {
     int value;
     struct Node *prev, *next;
 } Node;
 Node *head = NULL, *tail = NULL;
 int count = 0;`,
- insert:`void insert(int value, int index) {
+  insert: `void insert(int value, int index) {
     if (index < 0 || index > count) return;
     Node *node = (Node*)malloc(sizeof(Node));
     if (!node) return;
@@ -217,7 +217,8 @@ int count = 0;`,
         if (index == count) tail = node;
     }
     count++;
-}`, delete:`void removeAt(int index) {
+}`,
+  delete: `void removeAt(int index) {
     if (index < 0 || index >= count) return;
     Node *node = head;
     for (int i = 0; i < index; i++) node = node->next;
@@ -231,21 +232,25 @@ int count = 0;`,
     }
     free(node);
     count--;
-}`, traverse:`void traverse(int backward) {
+}`,
+  traverse: `void traverse(int backward) {
     Node *node = backward ? tail : head;
     for (int i = 0; i < count; i++) {
         printf("%d ", node->value);
         node = backward ? node->prev : node->next;
     }
     printf("\\n");
-}`};
-const dcPy={setup:`class Node:
+}`,
+};
+const dcPy = {
+  setup: `class Node:
     def __init__(self, value):
         self.value = value
         self.prev = self.next = None
 
 head = tail = None
-count = 0`,insert:`def insert(value, index):
+count = 0`,
+  insert: `def insert(value, index):
     global head, tail, count
     if index < 0 or index > count:
         return
@@ -266,7 +271,8 @@ count = 0`,insert:`def insert(value, index):
             head = node
         if index == count:
             tail = node
-    count += 1`,delete:`def remove_at(index):
+    count += 1`,
+  delete: `def remove_at(index):
     global head, tail, count
     if index < 0 or index >= count:
         return
@@ -282,19 +288,23 @@ count = 0`,insert:`def insert(value, index):
             head = node.next
         if node is tail:
             tail = node.prev
-    count -= 1`,traverse:`def traverse(backward=False):
+    count -= 1`,
+  traverse: `def traverse(backward=False):
     node = tail if backward else head
     for _ in range(count):
         print(node.value, end=' ')
         node = node.prev if backward else node.next
-    print()`};
-const dcJava={setup:`static class Node {
+    print()`,
+};
+const dcJava = {
+  setup: `static class Node {
     int value;
     Node prev, next;
     Node(int value) { this.value = value; }
 }
 static Node head, tail;
-static int count;`,insert:`static void insert(int value, int index) {
+static int count;`,
+  insert: `static void insert(int value, int index) {
     if (index < 0 || index > count) return;
     Node node = new Node(value);
     if (count == 0) {
@@ -312,7 +322,8 @@ static int count;`,insert:`static void insert(int value, int index) {
         if (index == count) tail = node;
     }
     count++;
-}`,delete:`static void removeAt(int index) {
+}`,
+  delete: `static void removeAt(int index) {
     if (index < 0 || index >= count) return;
     Node node = head;
     for (int i = 0; i < index; i++) node = node.next;
@@ -325,30 +336,73 @@ static int count;`,insert:`static void insert(int value, int index) {
         if (node == tail) tail = node.prev;
     }
     count--;
-}`,traverse:`static void traverse(boolean backward) {
+}`,
+  traverse: `static void traverse(boolean backward) {
     Node node = backward ? tail : head;
     for (int i = 0; i < count; i++) {
         System.out.print(node.value + " ");
         node = backward ? node.prev : node.next;
     }
     System.out.println();
-}`};
-const indent=(s,n=4)=>s.split('\n').map(l=>l?' '.repeat(n)+l:l).join('\n');
-export const finalKeys=['infix','postfix','dcircular'];
-export function finalExample(key,lang,op='traverse') {
-    if (!finalKeys.includes(key)) return null;
-    let operation,body,main;
-    if(key==='dcircular') {
-        const d=lang==='python'?dcPy:lang==='java'?dcJava:dcC;
-        operation=d[op==='backward'?'traverse':op]||d.traverse;
-        body=Object.values(d).join('\n\n');
-        if(lang==='python') main=`for value in [10, 20, 30]:\n    insert(value, count)\n${op==='insert'?'insert(25, 1)\n':op==='delete'?'remove_at(1)\n':''}traverse(${op==='backward'?'True':'False'})`;
-        else main=`insert(10, 0);\ninsert(20, 1);\ninsert(30, 2);\n${op==='insert'?'insert(25, 1);\n':op==='delete'?'removeAt(1);\n':''}traverse(${lang==='java'?(op==='backward'?'true':'false'):(op==='backward'?1:0)});${lang==='c'||lang==='cpp'?'\nwhile (count) removeAt(0);':''}`;
-    } else {
-        const isInfix=key==='infix';
-        operation=body=lang==='python'?(isInfix?infixPy:postfixPy):lang==='java'?(isInfix?infixJava:postfixJava):(isInfix?infixC:postfixC);
-        main=lang==='python'?(isInfix?`print(infix_to_postfix('(A/(B-C)*D+E)'))`:`print(evaluate_postfix('8 3 - 2 *'))`):lang==='java'?(isInfix?`System.out.println(infixToPostfix("(A/(B-C)*D+E)"));`:`System.out.println(evaluatePostfix("8 3 - 2 *"));`):(isInfix?`infixToPostfix("(A/(B-C)*D+E)");`:`char expression[] = "8 3 - 2 *";\nprintf("%g\\n", evaluatePostfix(expression));`);
-    }
-    const program=lang==='python'?body+'\n\n'+main:lang==='java'?'public class Main {\n'+indent(body)+'\n\n    public static void main(String[] args) {\n'+indent(main,8)+'\n    }\n}':'#include <stdio.h>\n#include <stdlib.h>\n#include <ctype.h>\n#include <string.h>\n#include <math.h>\n\n'+body+'\n\nint main(void) {\n'+indent(main)+'\n    return 0;\n}';
-    return {operation,program};
+}`,
+};
+const indent = (s, n = 4) =>
+  s
+    .split("\n")
+    .map((l) => (l ? " ".repeat(n) + l : l))
+    .join("\n");
+export const finalKeys = ["infix", "postfix", "dcircular"];
+export function finalExample(key, lang, op = "traverse") {
+  if (!finalKeys.includes(key)) return null;
+  let operation, body, main;
+  if (key === "dcircular") {
+    const d = lang === "python" ? dcPy : lang === "java" ? dcJava : dcC;
+    operation = d[op === "backward" ? "traverse" : op] || d.traverse;
+    body = Object.values(d).join("\n\n");
+    if (lang === "python")
+      main = `for value in [10, 20, 30]:\n    insert(value, count)\n${op === "insert" ? "insert(25, 1)\n" : op === "delete" ? "remove_at(1)\n" : ""}traverse(${op === "backward" ? "True" : "False"})`;
+    else
+      main = `insert(10, 0);\ninsert(20, 1);\ninsert(30, 2);\n${op === "insert" ? "insert(25, 1);\n" : op === "delete" ? "removeAt(1);\n" : ""}traverse(${lang === "java" ? (op === "backward" ? "true" : "false") : op === "backward" ? 1 : 0});${lang === "c" || lang === "cpp" ? "\nwhile (count) removeAt(0);" : ""}`;
+  } else {
+    const isInfix = key === "infix";
+    operation = body =
+      lang === "python"
+        ? isInfix
+          ? infixPy
+          : postfixPy
+        : lang === "java"
+          ? isInfix
+            ? infixJava
+            : postfixJava
+          : isInfix
+            ? infixC
+            : postfixC;
+    main =
+      lang === "python"
+        ? isInfix
+          ? `print(infix_to_postfix('(A/(B-C)*D+E)'))`
+          : `print(evaluate_postfix('8 3 - 2 *'))`
+        : lang === "java"
+          ? isInfix
+            ? `System.out.println(infixToPostfix("(A/(B-C)*D+E)"));`
+            : `System.out.println(evaluatePostfix("8 3 - 2 *"));`
+          : isInfix
+            ? `infixToPostfix("(A/(B-C)*D+E)");`
+            : `char expression[] = "8 3 - 2 *";\nprintf("%g\\n", evaluatePostfix(expression));`;
+  }
+  const program =
+    lang === "python"
+      ? body + "\n\n" + main
+      : lang === "java"
+        ? "public class Main {\n" +
+          indent(body) +
+          "\n\n    public static void main(String[] args) {\n" +
+          indent(main, 8) +
+          "\n    }\n}"
+        : "#include <stdio.h>\n#include <stdlib.h>\n#include <ctype.h>\n#include <string.h>\n#include <math.h>\n\n" +
+          body +
+          "\n\nint main(void) {\n" +
+          indent(main) +
+          "\n    return 0;\n}";
+  return { operation, program };
 }

@@ -5,5 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test.js expansion.test.js upgrades.test.js visual-trace.test.js navigation.test.js release.test.js learning-progress.test.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
   }
 }

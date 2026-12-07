@@ -1,6 +1,7 @@
 // Standalone examples for learners, independent of animation frames.
 export const teaching = {
-  infix: [`function infixToPostfix(expression) {
+  infix: [
+    `function infixToPostfix(expression) {
     const precedence = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
     const stack = [];
     const output = [];
@@ -41,8 +42,11 @@ export const teaching = {
         output.push(operator);
     }
     return output.join(' ');
-}`, `console.log(infixToPostfix('(A/(B-C)*D+E)'));`],
-  postfix: [`function evaluatePostfix(expression) {
+}`,
+    `console.log(infixToPostfix('(A/(B-C)*D+E)'));`,
+  ],
+  postfix: [
+    `function evaluatePostfix(expression) {
     const stack = [];
     for (const token of expression.trim().split(/\\s+/)) {
         if (/^[-+]?\\d+(\\.\\d+)?$/.test(token)) {
@@ -69,8 +73,11 @@ export const teaching = {
     }
     if (stack.length !== 1) throw Error('Invalid expression');
     return stack[0];
-}`, `console.log(evaluatePostfix('8 3 - 2 *'));`],
-  priority: [`function removeMin(queue) {
+}`,
+    `console.log(evaluatePostfix('8 3 - 2 *'));`,
+  ],
+  priority: [
+    `function removeMin(queue) {
     if (queue.length === 0) throw Error('Queue is empty');
     let best = 0;
     for (let i = 1; i < queue.length; i++) {
@@ -84,20 +91,26 @@ export const teaching = {
     }
     queue.length--;
     return value;
-}`, `const queue = [
+}`,
+    `const queue = [
     { value: 10, priority: 3 },
     { value: 20, priority: 1 },
     { value: 30, priority: 2 },
     { value: 40, priority: 1 }
 ];
-while (queue.length) console.log(removeMin(queue));`],
-  recursion: [`function factorial(n) {
+while (queue.length) console.log(removeMin(queue));`,
+  ],
+  recursion: [
+    `function factorial(n) {
     if (!Number.isInteger(n) || n < 0 || n > 12)
         throw Error('Enter an integer from 0 to 12');
     if (n <= 1) return 1;
     return n * factorial(n - 1);
-}`, `console.log(factorial(5));`],
-  hashing: [`function insert(table, key) {
+}`,
+    `console.log(factorial(5));`,
+  ],
+  hashing: [
+    `function insert(table, key) {
     const size = table.length;
     let index = ((key % size) + size) % size;
     for (let probes = 0; probes < size; probes++) {
@@ -108,12 +121,15 @@ while (queue.length) console.log(removeMin(queue));`],
         index = (index + 1) % size;
     }
     return -1;
-}`, `const table = Array(11).fill(null);
+}`,
+    `const table = Array(11).fill(null);
 for (const key of [12, 23, 34, 5]) {
     console.log(insert(table, key));
 }
-console.log(table);`],
-  knapsack: [`function knapsack(weights, values, capacity) {
+console.log(table);`,
+  ],
+  knapsack: [
+    `function knapsack(weights, values, capacity) {
     const dp = Array(capacity + 1).fill(0);
     for (let i = 0; i < weights.length; i++) {
         for (let c = capacity; c >= weights[i]; c--) {
@@ -122,8 +138,11 @@ console.log(table);`],
         }
     }
     return dp[capacity];
-}`, `console.log(knapsack([2, 3, 4], [4, 5, 7], 7));`],
-  queens: [`function solve(row, n, board) {
+}`,
+    `console.log(knapsack([2, 3, 4], [4, 5, 7], 7));`,
+  ],
+  queens: [
+    `function solve(row, n, board) {
     if (row === n) return true;
     for (let col = 0; col < n; col++) {
         let safe = true;
@@ -140,8 +159,10 @@ console.log(table);`],
         }
     }
     return false;
-}`, `const board = Array(4).fill(-1);
-console.log(solve(0, 4, board) ? board : 'No solution');`]
+}`,
+    `const board = Array(4).fill(-1);
+console.log(solve(0, 4, board) ? board : 'No solution');`,
+  ],
 };
 const insert = `function insert(list, value, index) {
     if (index < 0 || index > list.size || !Number.isInteger(index))
@@ -185,14 +206,23 @@ const traverse = `function traverse(list, backward = false) {
         node = backward ? node.prev : node.next;
     }
 }`;
-export function jsExample(key, op = 'traverse') {
-    if (key === 'dcircular') {
-        const operation = op === 'insert' ? insert : op === 'delete' ? remove : traverse;
-        return {operation, program: [insert, remove, traverse, `const list = { head: null, tail: null, size: 0 };
+export function jsExample(key, op = "traverse") {
+  if (key === "dcircular") {
+    const operation =
+      op === "insert" ? insert : op === "delete" ? remove : traverse;
+    return {
+      operation,
+      program: [
+        insert,
+        remove,
+        traverse,
+        `const list = { head: null, tail: null, size: 0 };
 for (const value of [10, 20, 30]) insert(list, value, list.size);
-${op === 'insert' ? 'insert(list, 25, 1);' : op === 'delete' ? 'remove(list, 1);' : ''}
-traverse(list, ${op === 'backward'});`].join('\n\n')};
-    }
-    const [operation, demo] = teaching[key];
-    return {operation, program: operation + '\n\n' + demo};
+${op === "insert" ? "insert(list, 25, 1);" : op === "delete" ? "remove(list, 1);" : ""}
+traverse(list, ${op === "backward"});`,
+      ].join("\n\n"),
+    };
+  }
+  const [operation, demo] = teaching[key];
+  return { operation, program: operation + "\n\n" + demo };
 }
