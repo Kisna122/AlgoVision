@@ -1,0 +1,9 @@
+{
+  "name": "algovision",
+  "version": "5.0.0-rc.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.js expansion.test.js upgrades.test.js visual-trace.test.js navigation.test.js release.test.js learning-progress.test.js"
+  }
+}
